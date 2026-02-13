@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Her Space ✨</title>
+
+<style>
+/* ========== RESET ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg,#0c0c18,#181830);
+  cursor: none;
+}
+
+/* ========== DASHBOARD (DIM BY DEFAULT) ========== */
+.dashboard {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  padding: 40px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  align-content: center;
+
+  color: white;
+
+  /* DIM EFFECT */
+  opacity: 0.35;
+  filter: blur(1px) saturate(0.8);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 22px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.card a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* ========== TORCH OVERLAY ========== */
+#torch {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  /* Dim layer + bright hole */
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255,255,255,0.35) 0px,
+    rgba(255,255,255,0.15) 80px,
+    rgba(0,0,0,0.65) 160px
+  );
+
+  transition: background 0.05s linear;
+}
+
+/* ========== CURSOR GLOW ========== */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 25px rgba(255,180,220,0.9);
+  z-index: 4;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+  <div class="card"><a href="letter.html">💌 Letter</a></div>
+  <div class="card"><a href="timeline.html">⏳ Timeline</a></div>
+  <div class="card"><a href="gallery.html">📸 Memories</a></div>
+  <div class="card"><a href="future.html">🌍 Our Future</a></div>
+</div>
+
+<!-- TORCH -->
+<div id="torch"></div>
+<div class="cursor"></div>
+
+<script>
+const torch = document.getElementById("torch");
+const cursor = document.querySelector(".cursor");
+const dashboard = document.getElementById("dashboard");
+
+function moveTorch(x, y) {
+  torch.style.background = `
+    radial-gradient(
+      circle at ${x}px ${y}px,
+      rgba(255,255,255,0.45) 0px,
+      rgba(255,255,255,0.2) 80px,
+      rgba(0,0,0,0.65) 160px
+    )
+  `;
+
+  cursor.style.left = x - 6 + "px";
+  cursor.style.top = y - 6 + "px";
+
+  /* When torch is moving, make dashboard clearer */
+  dashboard.style.opacity = "0.55";
+  dashboard.style.filter = "blur(0px) saturate(1)";
+}
+
+// Mouse
+document.addEventListener("mousemove", e => {
+  moveTorch(e.clientX, e.clientY);
+});
+
+// Touch
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  moveTorch(t.clientX, t.clientY);
+});
+</script>
+
+</body>
+</html>

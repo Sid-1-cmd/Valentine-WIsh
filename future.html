@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Future.exe</title>
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+    /* Floating Hearts Background */
+    .hearts span {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.4;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* Globe */
+    .globe-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .globe {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b3e5ff, #0077b6);
+      position: relative;
+      animation: spin 10s linear infinite;
+      box-shadow: inset -10px 0 20px rgba(0,0,0,0.2);
+    }
+
+    .globe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(255,255,255,0.2),
+        rgba(255,255,255,0.2) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .section h3 {
+      color: #ff4d88;
+      margin-bottom: 10px;
+    }
+
+    /* World Tour Hover */
+    .world span {
+      display: inline-block;
+      background: #ffe6f0;
+      color: #d63384;
+      padding: 7px 15px;
+      border-radius: 20px;
+      margin: 6px 6px 0 0;
+      font-size: 14px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .world span:hover {
+      transform: translateY(-6px) scale(1.1);
+      background: #ff4d88;
+      color: white;
+    }
+
+    /* Back Button */
+    .back-btn {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .back-btn a {
+      text-decoration: none;
+      background: #ff4d88;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .back-btn a:hover {
+      transform: scale(1.05);
+      background: #ff2e74;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts">
+  <span style="left:10%; animation-delay:0s;">💗</span>
+  <span style="left:25%; animation-delay:2s;">💖</span>
+  <span style="left:40%; animation-delay:4s;">💕</span>
+  <span style="left:55%; animation-delay:1s;">💞</span>
+  <span style="left:70%; animation-delay:3s;">💘</span>
+  <span style="left:85%; animation-delay:5s;">💓</span>
+</div>
+
+<div class="card">
+
+  <h2>🔮 Future.exe</h2>
+  <p style="margin-top:8px;">Dreams, promises, and a lifetime together 💕</p>
+
+  <!-- Animated Globe -->
+  <div class="globe-container">
+    <div class="globe"></div>
+  </div>
+
+  <!-- World Tour -->
+  <div class="section">
+    <h3>🌍 World Tour – Making Memories</h3>
+    <div class="world">
+      <span>Paris 🇫🇷</span>
+      <span>Rome 🇮🇹</span>
+      <span>Switzerland 🇨🇭</span>
+      <span>Japan 🇯🇵</span>
+      <span>Maldives 🇲🇻</span>
+      <span>New York 🇺🇸</span>
+      <span>And Everywhere With You ♾️</span>
+    </div>
+  </div>
+
+  <!-- Dreams -->
+  <div class="section">
+    <h3>✨ Dreams to Chase</h3>
+    <ul>
+      <li>💍 Marrying you and choosing you every single day</li>
+      <li>🤍 Treating you with respect, care, and endless love</li>
+      <li>👑 Making sure you always feel cherished and special</li>
+      <li>🏡 Building a peaceful, happy life together</li>
+      <li>🌱 Growing old while still feeling young with you</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:20px; text-align:center; font-weight:500;">
+    System Uptime: <b>Forever ♾️</b>
+  </p>
+
+  <!-- Back Button -->
+  <div class="back-btn">
+    <a href="desktop.html">⬅ Back to Dashboard</a>
+  </div>
+
+</div>
+
+</body>
+</html>

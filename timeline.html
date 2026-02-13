@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Timeline</title>
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+    .timeline {
+      position: relative;
+      margin-top: 30px;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, #ffb6c1, #ff4d88);
+      border-radius: 10px;
+    }
+
+    .event {
+      position: relative;
+      margin-bottom: 35px;
+      padding-left: 30px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .event::before {
+      content: "💗";
+      position: absolute;
+      left: -2px;
+      top: 0;
+      font-size: 18px;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 5px;
+    }
+
+    .title {
+      font-weight: 600;
+      color: #ff4d88;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .back-btn a {
+      text-decoration: none;
+      background: #ff4d88;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .back-btn a:hover {
+      transform: scale(1.05);
+      background: #ff2e74;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <h2>🕰️ Our Timeline</h2>
+  <p style="margin-top:10px; text-align:center;">
+    Every beautiful story starts with a simple moment 💕
+  </p>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="date">Sometime in 2024</div>
+      <div class="title">✨ The First Meet</div>
+      <div class="desc">
+        We crossed paths for the first time.  
+        Just a normal day, yet destiny quietly took note.
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="date">2024 • SC Ma’am’s Class</div>
+      <div class="title">📚 Conversations Begin</div>
+      <div class="desc">
+        In SC ma’am’s mathematics class, words slowly replaced silence.  
+        Simple talks, shared moments, and something meaningful began to grow.
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="date">2024 – 2026</div>
+      <div class="title">🌱 Growing Together</div>
+      <div class="desc">
+        Over two years, we grew — through conversations, laughter, care,  
+        and understanding each other a little more every day.
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="date">6 February 2026</div>
+      <div class="title">❤️ The Confession</div>
+      <div class="desc">
+        The day courage met honesty.  
+        I finally told you what my heart had known all along.
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="date">10 February 2026</div>
+      <div class="title">❤️ The Heavenly Kiss</div>
+      <div class="desc">
+        The day finally when our lips met, and I had you (literally) 
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="date">Now & Beyond</div>
+      <div class="title">♾️ Our Journey Continues</div>
+      <div class="desc">
+        This is not the end of the story —  
+        it’s only the beginning of everything we’re yet to become.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="back-btn">
+    <a href="desktop.html">⬅ Back to Dashboard</a>
+  </div>
+
+</div>
+
+</body>
+</html>

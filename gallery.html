@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memories.exe</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg,#fff0f6,#ffffff);
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+.hearts span {
+  position: fixed;
+  bottom: -30px;
+  font-size: 16px;
+  opacity: 0.25;
+  animation: floatUp 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: .5; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* ---------- CARD ---------- */
+.card {
+  width: 92%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+}
+
+/* ---------- GALLERY GRID (FIXED) ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 22px;
+  max-height: 65vh;          /* KEY FIX */
+  align-content: center;     /* KEY FIX */
+}
+
+/* ---------- POLAROID CARD ---------- */
+.photo {
+  background: #fff;
+  padding: 10px 10px 18px;
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+  transform: rotate(var(--r));
+  transition: transform .4s ease, box-shadow .4s ease;
+  animation: floatIdle 6s ease-in-out infinite;
+  cursor: pointer;
+  max-height: 210px;         /* KEY FIX */
+}
+
+@keyframes floatIdle {
+  0%   { transform: translateY(0) rotate(var(--r)); }
+  50%  { transform: translateY(-6px) rotate(var(--r)); }
+  100% { transform: translateY(0) rotate(var(--r)); }
+}
+
+.photo:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.18);
+  z-index: 2;
+}
+
+/* ---------- IMAGE FIX (MOST IMPORTANT) ---------- */
+.photo img {
+  width: 100%;
+  height: 120px;        /* FORCES SAME HEIGHT */
+  object-fit: cover;   /* NO STRETCH */
+  border-radius: 12px;
+}
+
+/* ---------- CAPTION ---------- */
+.caption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  flex-direction: column;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 75vh;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+}
+
+.lightbox p {
+  margin-top: 18px;
+  font-size: 18px;
+  color: #444;
+}
+
+/* ---------- BACK BUTTON ---------- */
+.back-btn {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.back-btn a {
+  text-decoration: none;
+  background: #ff4d88;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 22px;
+  transition: 0.3s;
+}
+
+.back-btn a:hover {
+  background: #ff2e74;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .gallery { max-height: 60vh; }
+  .photo img { height: 100px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+  <span style="left:8%">💗</span>
+  <span style="left:22%">💖</span>
+  <span style="left:36%">💕</span>
+  <span style="left:50%">💞</span>
+  <span style="left:64%">💘</span>
+  <span style="left:78%">💓</span>
+  <span style="left:92%">💗</span>
+</div>
+
+<div class="card">
+<h2 style="text-align:center">📸 Memories</h2>
+<p style="text-align:center;font-size:14px;opacity:.7">Moments that quietly became everything 💕</p>
+
+<div class="gallery">
+
+<div class="photo" style="--r:-6deg" onclick="openLightbox('assets/9.jpeg','Where everything quietly began 💗')">
+<img src="assets/9.jpeg"><div class="caption">The beginning ✨</div></div>
+
+<div class="photo" style="--r:4deg" onclick="openLightbox('assets/5.jpeg','A moment that stayed 🤍')">
+<img src="assets/5.jpeg"><div class="caption">That day</div></div>
+
+<div class="photo" style="--r:-3deg" onclick="openLightbox('assets/2.jpeg','That smile 😊')">
+<img src="assets/2.jpeg"><div class="caption">That smile</div></div>
+
+<div class="photo" style="--r:5deg" onclick="openLightbox('assets/1.jpeg','Us 💓')">
+<img src="assets/1.jpeg"><div class="caption">Us</div></div>
+
+<div class="photo" style="--r:-5deg" onclick="openLightbox('assets/7.jpeg','Quiet moments 🌸')">
+<img src="assets/7.jpeg"><div class="caption">Quiet moments</div></div>
+
+<div class="photo" style="--r:3deg" onclick="openLightbox('assets/3.jpeg','Laughs 😄')">
+<img src="assets/3.jpeg"><div class="caption">Laughter</div></div>
+
+<div class="photo" style="--r:-4deg" onclick="openLightbox('assets/6.jpeg','Forever 🤍')">
+<img src="assets/6.jpeg"><div class="caption">Forever</div></div>
+
+<div class="photo" style="--r:2deg" onclick="openLightbox('assets/4.jpeg','Favorite 💖')">
+<img src="assets/4.jpeg"><div class="caption">My favorite</div></div>
+
+</div>
+
+<div class="back-btn">
+<a href="desktop.html">⬅ Back to Dashboard</a>
+</div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightImg"><p id="lightText"></p>
+</div>
+
+<script>
+function openLightbox(src, text) {
+  lightImg.src = src;
+  lightText.innerText = text;
+  lightbox.style.display = "flex";
+}
+function closeLightbox() {
+  lightbox.style.display = "none";
+}
+</script>
+
+</body>
+</html>

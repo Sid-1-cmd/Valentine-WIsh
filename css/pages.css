@@ -1,0 +1,26 @@
+body {
+  background: linear-gradient(to right, #fff0f5, #ffffff);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: rgba(255,255,255,0.8);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+@media (max-width: 768px) {
+  .gallery {
+    max-height: 65vh;
+  }
+
+  .photo img {
+    height: 130px;
+  }
+}

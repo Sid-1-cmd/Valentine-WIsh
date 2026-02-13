@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Letter</title>
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+    body {
+      overflow: hidden;
+    }
+
+    .letter {
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    #quote {
+      font-size: 20px;
+      line-height: 1.7;
+      color: #444;
+      min-height: 120px;
+      white-space: pre-line;
+      transition: opacity 0.8s ease;
+    }
+
+    .question {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ff4d88;
+      font-weight: 600;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      position: relative;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #555;
+    }
+
+    .celebrate {
+      font-size: 32px;
+      color: #ff2e74;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card letter">
+
+  <div id="quote"></div>
+
+  <div class="question">
+    Will you be my Valentine? 🌸
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+/* CHANGING QUOTES */
+const quotes = [
+`Dear You ❤️
+
+Somewhere between conversations
+and quiet moments,
+you became important to me.`,
+
+`Time passed…
+and without realizing it,
+you felt like home.`,
+
+`Over days and years,
+I found comfort,
+care,
+and happiness in you.`,
+
+`So today,
+with a calm heart
+and honest feelings…`
+];
+
+let qIndex = 0;
+const quoteDiv = document.getElementById("quote");
+
+function showQuote() {
+  quoteDiv.style.opacity = 0;
+  setTimeout(() => {
+    quoteDiv.innerText = quotes[qIndex];
+    quoteDiv.style.opacity = 1;
+    qIndex = (qIndex + 1) % quotes.length;
+  }, 600);
+}
+
+showQuote();
+setInterval(showQuote, 3500);
+
+/* YES / NO LOGIC */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+let scale = 1;
+
+noBtn.addEventListener("click", () => {
+  scale += 0.6;
+  yesBtn.style.transform = `scale(${scale})`;
+
+  if (scale > 4.5) {
+    yesBtn.style.position = "fixed";
+    yesBtn.style.inset = "0";
+    yesBtn.style.borderRadius = "0";
+    yesBtn.style.fontSize = "42px";
+  }
+});
+
+/* YES CELEBRATION */
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(#ffe6f0,#fff);
+      text-align:center;
+    ">
+      <h1 class="celebrate">She said YES 💖🎉</h1>
+      <h2>And my world just became brighter ✨</h2>
+      <p>Happy Valentine’s Day 🌹</p>
+    </div>
+  `;
+
+  confetti({
+    particleCount: 220,
+    spread: 120,
+    origin: { y: 0.6 }
+  });
+
+  setInterval(() => {
+    confetti({
+      particleCount: 120,
+      spread: 150,
+      origin: { x: Math.random(), y: Math.random() }
+    });
+  }, 900);
+});
+</script>
+
+</body>
+</html>
